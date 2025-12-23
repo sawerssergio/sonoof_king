@@ -1,0 +1,7 @@
+node_modules/
+.pio/
+.vscode/
+dist/
+build/
+.DS_Store
+*.log

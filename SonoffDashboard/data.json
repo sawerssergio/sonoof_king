@@ -1,0 +1,24 @@
+{
+  "users": [
+    {
+      "id": 1766436300685,
+      "username": "admin",
+      "passwordHash": "$2b$10$zdnlIo5A0jCkNrTiTOGQM.GTTg.FhcIXlf9U1djBlRK0JEFXs2wsa",
+      "role": "admin"
+    },
+    {
+      "id": 1766492103198,
+      "username": "sergio",
+      "passwordHash": "$2b$10$89DtoP05UVUnpu74wc1fdOEg3eE92GbDYCQPU1CkEfjlU/AV7K966",
+      "role": "user"
+    }
+  ],
+  "settings": {
+    "mqtt": {
+      "host": "172.19.71.3",
+      "port": 1883,
+      "username": "sistemas",
+      "password": "kingdom"
+    }
+  }
+}
