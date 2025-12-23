@@ -100,3 +100,54 @@ Para controlar válvulas de **24V DC**:
 ---
 
 **Desarrollado para Chicken's Kingdom 🍗**
+# 🚀 Guía de Instalación en Otra PC
+
+Para llevar este sistema a una computadora nueva, sigue estos pasos. **No basta con copiar y pegar**, ya que necesitamos instalar el "motor" que mueve todo.
+
+## 1. Descargas Necesarias (Solo una vez)
+Antes de copiar tus archivos, instala esto en la nueva PC:
+
+1.  **Node.js**: Descarga la versión "LTS" desde [nodejs.org](https://nodejs.org/) e instálala (siguiente, siguiente...).
+2.  **Mosquitto MQTT** (Opcional): Si esta nueva PC va a ser el servidor central, instala [Mosquitto](https://mosquitto.org/). Si ya tienes el servidor MQTT en otra máquina y esta PC solo es para ver el dashboard, salta este paso.
+
+## 2. Copiar Archivos
+Copia toda la carpeta del proyecto `ALARMA` (o descarga tu repositorio de GitHub) en la ubicación que prefieras (ej: Escritorio o Documentos).
+
+## 3. Instalar Dependencias
+El código necesita descargar sus "piezas" automáticamente.
+1.  Entra a la carpeta del dashboard: `ALARMA/SonoffDashboard`.
+2.  Haz clic derecho en un espacio vacío -> "Abrir en Terminal" (o CMD).
+3.  Escribe esto y dale Enter:
+    ```cmd
+    npm install
+    ```
+    *(Verás que aparece una carpeta `node_modules`. Eso es bueno).*
+
+## 4. Configurar IP (Importante)
+Si la IP de la nueva PC es diferente a la anterior (ej. antes era `172.19.71.3` y ahora es `192.168.1.50`):
+1.  Inicia el servidor (paso 5).
+2.  Entra al Dashboard Web.
+3.  Ve a **Configuración**.
+4.  Cambia la **IP del Broker MQTT** por la IP de la nueva PC.
+5.  *Nota:* También tendrás que reconfigurar los Sonoff para que apunten a esta nueva IP (usando el Modo Rescate).
+
+## 5. Iniciar el Sistema
+Tienes dos formas:
+
+### Opción A: Manual (Doble Clic)
+- Ejecuta el archivo `start_dashboard.bat`.
+- Se abrirá una ventana negra (no la cierres).
+- Ve a `http://localhost:3000`.
+
+### Opción B: Automática (Servicio Profesional)
+Si quieres que arranque solo con Windows (igual que en tu PC anterior):
+1.  Abre la terminal en la carpeta.
+2.  Ejecuta estos 3 comandos uno por uno:
+    ```cmd
+    npm install -g pm2 pm2-windows-startup
+    pm2-startup install
+    pm2 start server.js --name "sonoff-dashboard"
+    pm2 save
+    ```
+
+¡Listo! Tu sistema domótico está migrado. 🐔
